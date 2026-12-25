@@ -26,7 +26,7 @@ public class restoran_simulasyonu {
         }
         System.out.println("===TATLILAR===");
         for(Urun u:menu){
-            if(u.getKategori() == Kategori.ICECEK){
+            if(u.getKategori() == Kategori.TATLI){
 
             }
         }
