@@ -19,8 +19,20 @@ public class Urun {
     @Override
     public String toString() {
         return ad + " -- " + fiyat + " TL -- " +aciklama+ " -- "+kalori;
-    }
-    public Kategori getKategori() {
+}
+public Kategori getKategori() {
     return kategori;
+}
+public String getAd() {
+    return ad;
+}
+public double getFiyat() {
+    return fiyat;
+}
+public String getAciklama(){
+    return aciklama;
+}
+public int getKalori(){
+    return kalori;
 }
 }
