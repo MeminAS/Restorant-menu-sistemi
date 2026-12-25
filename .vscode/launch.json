@@ -12,7 +12,7 @@
             "type": "java",
             "name": "JavaFX",
             "request": "launch",
-            "mainClass": "FxDeneme",
+            "mainClass": "MenuEkrani",
             "vmArgs": "--module-path C:/javafx-sdk-21.0.11/lib --add-modules javafx.controls,javafx.fxml"
         }
     ]
