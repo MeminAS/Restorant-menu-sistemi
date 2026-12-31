@@ -6,22 +6,35 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
 
 public class MenuEkrani extends Application {
     @Override
     public void start(Stage pencere) {
-        FlowPane kartlar = new FlowPane(20, 20);
-        kartlar.setPadding(new Insets(20));
+    TabPane sekmeler = new TabPane();
+    sekmeler.getTabs().add(sekmeOlustur("Yemekler", Kategori.YEMEK));
+    sekmeler.getTabs().add(sekmeOlustur("İÇECEKLER",Kategori.ICECEK));
+    sekmeler.getTabs().add(sekmeOlustur("TATLILAR", Kategori.TATLI));
 
-        for (Urun u : UrunListesi.getir()) {
+    pencere.setScene(new Scene(sekmeler, 800, 500));
+    pencere.setTitle("Restoran Menüsü");
+    pencere.show();
+}
+private Tab sekmeOlustur(String baslik, Kategori kategori) {
+    FlowPane kartlar = new FlowPane(20, 20);
+    kartlar.setPadding(new Insets(20));
+
+    for (Urun u : UrunListesi.getir()) {
+        if (u.getKategori() == kategori) {
             kartlar.getChildren().add(kartOlustur(u));
         }
-
-        pencere.setScene(new Scene(kartlar, 800, 500));
-        pencere.setTitle("Restoran Menüsü");
-        pencere.show();
     }
 
+    Tab sekme = new Tab(baslik, kartlar);
+    sekme.setClosable(false);   // müşteri sekmeyi kapatamasın
+    return sekme;
+}
     private VBox kartOlustur(Urun u) {
         Label ad = new Label(u.getAd());
         ad.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");

@@ -3,6 +3,13 @@
     "configurations": [
         {
             "type": "java",
+            "name": "FxDeneme",
+            "request": "launch",
+            "mainClass": "FxDeneme",
+            "projectName": "projelerim_c0f59419"
+        },
+        {
+            "type": "java",
             "name": "restoran_simulasyonu",
             "request": "launch",
             "mainClass": "restoran_simulasyonu",
