@@ -8,6 +8,7 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
+import javafx.scene.control.ScrollPane;
 
 public class MenuEkrani extends Application {
     @Override
@@ -31,23 +32,23 @@ private Tab sekmeOlustur(String baslik, Kategori kategori) {
         }
     }
 
-    Tab sekme = new Tab(baslik, kartlar);
-    sekme.setClosable(false);   // müşteri sekmeyi kapatamasın
+    ScrollPane kaydirma = new ScrollPane(kartlar);
+    kaydirma.setFitToWidth(true);
+    Tab sekme = new Tab(baslik, kaydirma);   
+    sekme.setClosable(false);   
     return sekme;
 }
     private VBox kartOlustur(Urun u) {
         Label ad = new Label(u.getAd());
-        ad.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
-
+        ad.setStyle("-fx-font-size: 20px; -fx-font-weight: bold;");
         Label aciklama = new Label(u.getAciklama());
         aciklama.setWrapText(true);
-
         Label kalori = new Label(u.getKalori() + " kcal");
         Label fiyat = new Label(u.getFiyat() + " TL");
         Button ekle = new Button("Sepete Ekle");
 
         VBox kart = new VBox(10, ad, aciklama, kalori, fiyat, ekle);
-        kart.setPadding(new Insets(15));
+        kart.setPadding(new Insets(20));
         kart.setPrefWidth(220);
         kart.setStyle("-fx-background-color: white; -fx-background-radius: 16;"
                 + "-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 12, 0, 0, 4);");
